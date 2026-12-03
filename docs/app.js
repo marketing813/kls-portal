@@ -255,7 +255,6 @@ function clientPage(w, tab) {
     <div class="page-head">${thumb(w, 'lg')}
       <div class="grow"><h1>${esc(w.name)} ${w.archived ? '<span class="tag">Archived</span>' : ''}</h1>
         <div class="meta">${w.contactName ? `<span>${esc(w.contactName)}</span>` : ''}${w.contactEmail ? `<a href="mailto:${esc(w.contactEmail)}">${esc(w.contactEmail)}</a>` : ''}${w.contactPhone ? `<span>${esc(w.contactPhone)}</span>` : ''}${w.website ? `<a href="${esc(w.website)}" target="_blank" rel="noopener">${esc(w.website.replace(/^https?:\/\//, ''))}</a>` : ''}</div></div>
-      ${w.frameioProjectUrl ? `<a class="btn" href="${esc(w.frameioProjectUrl)}" target="_blank" rel="noopener">${ic('ext', 14)} Frame.io project</a>` : ''}
       <a class="btn" href="#/preview/${w.id}">${ic('eye', 14)} Preview client portal</a>
       <button class="btn primary" data-act="new-deliverable" data-ws="${w.id}">${ic('plus')} Deliverable</button>
     </div>
@@ -285,7 +284,6 @@ function clientOverview(w) {
           <dt>Phone</dt><dd>${esc(w.contactPhone || '—')}</dd>
           <dt>Industry</dt><dd>${esc(w.industry || '—')}</dd>
           <dt>Address</dt><dd>${esc(w.address || '—')}</dd>
-          <dt>Frame.io</dt><dd>${w.frameioProjectUrl ? `<a href="${esc(w.frameioProjectUrl)}" target="_blank" rel="noopener">Open project ↗</a>` : '—'}</dd>
           <dt>Files</dt><dd>${w.driveUrl ? `<a href="${esc(w.driveUrl)}" target="_blank" rel="noopener">Open folder ↗</a>` : '—'}</dd>
           <dt>Portal logins</dt><dd>${users.length ? users.map(u => esc(u.name)).join(', ') : `<a href="#/c/${w.id}/access">Add a client login</a>`}</dd>
         </dl>
@@ -387,16 +385,16 @@ function clientAccess(w) {
       <div class="small muted">Portal address: <span class="secret" style="padding:2px 6px">${esc(location.origin)}</span></div>
     </div></div>`;
 }
-function logoField(name, value, label = 'Logo') {
+function logoField(name, value, label = 'Logo', bg = '#ffffff') {
   return `<div class="field"><span class="small muted" style="display:block;margin-bottom:4px;font-weight:500">${label}</span><div class="logo-drop">
-    <div class="logo-box" data-logo-preview="${name}">${value ? `<img src="${esc(value)}" alt="">` : 'No logo'}</div>
+    <div class="logo-box" data-logo-preview="${name}" style="background:${esc(bg)};padding:8px">${value ? `<img src="${esc(value)}" alt="">` : 'No logo'}</div>
     <div class="stack" style="margin:0"><input type="hidden" name="${name}" value="${esc(value || '')}">
       <label class="btn sm" style="cursor:pointer">Upload image<input type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" data-logo-input="${name}" hidden></label>
       ${value ? `<button type="button" class="btn sm ghost" data-logo-clear="${name}">Remove</button>` : ''}
       <div class="small soft">PNG or SVG with transparent background works best.</div></div></div></div>`;
 }
 function clientFields(w = {}) {
-  return `${logoField('logo', w.logo)}
+  return `${logoField('logo', w.logo, 'Logo', w.logoBg || '#ffffff')}
   <label class="field"><span>Client name *</span><input class="input" name="name" required value="${esc(w.name || '')}"></label>
   <div class="grid2"><label class="field"><span>Brand colour (buttons and accents in their portal)</span><input class="input" type="color" name="color" value="${esc(w.color || '#18181b')}" style="padding:2px 4px"></label>
   <label class="field"><span>Logo background (use a dark colour for light logos)</span><input class="input" type="color" name="logoBg" value="${esc(w.logoBg || '#ffffff')}" style="padding:2px 4px"></label></div>
@@ -406,8 +404,8 @@ function clientFields(w = {}) {
   <label class="field"><span>Industry</span><input class="input" name="industry" value="${esc(w.industry || '')}" placeholder="e.g. Spa & wellness"></label></div>
   <div class="grid2"><label class="field"><span>Website</span><input class="input" name="website" value="${esc(w.website || '')}"></label>
   <label class="field"><span>Address</span><input class="input" name="address" value="${esc(w.address || '')}"></label></div>
-  <div class="grid2"><label class="field"><span>Frame.io project link</span><input class="input" name="frameioProjectUrl" value="${esc(w.frameioProjectUrl || '')}" placeholder="https://next.frame.io/…"></label>
-  <label class="field"><span>Files folder (Drive / Dropbox)</span><input class="input" name="driveUrl" value="${esc(w.driveUrl || '')}"></label></div>`;
+  <label class="field"><span>Files folder (Drive / Dropbox)</span><input class="input" name="driveUrl" value="${esc(w.driveUrl || '')}"></label>
+  <p class="small muted" style="margin:0">Frame.io links go on each deliverable (one per version), not here.</p>`;
 }
 function clientSettings(w) {
   return `<form class="card card-pad stack" id="ws-form" data-ws="${w.id}" style="max-width:820px">
@@ -477,7 +475,6 @@ function portalHtml(w, data, preview) {
       <span class="tag high" style="height:26px;padding:0 10px">${waiting.length} waiting for your review</span>
       <span class="tag" style="height:26px;padding:0 10px">${dels.filter(d => !DONE(d.status) && d.status !== 'client_review').length} in production</span>
       <span class="tag" style="height:26px;padding:0 10px;background:#ecfdf5;color:#065f46">${dels.filter(d => DONE(d.status)).length} approved</span>
-      ${w.frameioProjectUrl ? `<a class="btn sm" href="${esc(w.frameioProjectUrl)}" target="_blank" rel="noopener">${ic('ext', 13)} All files on Frame.io</a>` : ''}
     </div>
   </div>
   <div class="portal-body">
@@ -771,6 +768,11 @@ document.addEventListener('change', async e => {
     const id = t.closest('.drawer')?.dataset.id; if (!id) return;
     const val = t.type === 'checkbox' ? t.checked : t.value;
     try { await api('PUT', '/deliverables/' + id, { [t.dataset.field]: val }); await refresh(); } catch (err) { toast(err.message, true); }
+    return;
+  }
+  if (t.name === 'logoBg') {
+    const box = t.closest('form')?.querySelector('[data-logo-preview="logo"]');
+    if (box) box.style.background = t.value;
     return;
   }
   if (t.dataset.logoInput) {
