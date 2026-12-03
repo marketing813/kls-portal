@@ -1,0 +1,13 @@
+{
+  "name": "deliverables-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-client deliverables tracker with client review portal and Frame.io links",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
