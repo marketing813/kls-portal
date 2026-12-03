@@ -217,7 +217,7 @@ dl.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 /* ---------- client portal ---------- */
 .portal-top { background: #fff; border-bottom: 1px solid var(--line); }
 .portal-top .in { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 14px; }
-.portal-top img.logo { height: 36px; max-width: 200px; object-fit: contain; }
+.portal-top img.logo { height: 48px; max-width: 260px; object-fit: contain; display: block; }
 .portal-hero { max-width: 1180px; margin: 0 auto; padding: 28px 24px 8px; }
 .portal-body { max-width: 1180px; margin: 0 auto; padding: 8px 24px 60px; }
 .preview-bar { background: var(--accent); color: var(--accent-ink); font-size: 13px; padding: 8px 16px; display: flex; justify-content: center; align-items: center; gap: 12px; }

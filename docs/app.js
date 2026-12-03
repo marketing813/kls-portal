@@ -463,7 +463,7 @@ function portalHtml(w, data, preview) {
   const first = preview ? (w.contactName || 'there').split(' ')[0] : (me.name || '').split(' ')[0];
   return `${preview ? `<div class="preview-bar">${ic('eye', 14)} Previewing what <b>${esc(w.name)}</b> sees <a class="btn" href="#/c/${w.id}/overview">Back to agency view</a></div>` : ''}
   <div class="portal-top"><div class="in">
-    ${w.logo ? `<span style="background:${esc(w.logoBg || '#ffffff')};padding:${(w.logoBg || '#ffffff').toLowerCase() === '#ffffff' ? '0' : '12px 18px'};border-radius:8px;display:inline-flex"><img class="logo" src="${esc(w.logo)}" alt="${esc(w.name)}"></span>` : `${thumb(w, 'lg')}<b style="font-size:16px">${esc(w.name)}</b>`}
+    ${w.logo ? `<span style="background:${esc(w.logoBg || '#ffffff')};padding:${(w.logoBg || '#ffffff').toLowerCase() === '#ffffff' ? '0' : '22px 28px'};border-radius:8px;display:inline-flex"><img class="logo" src="${esc(w.logo)}" alt="${esc(w.name)}"></span>` : `${thumb(w, 'lg')}<b style="font-size:16px">${esc(w.name)}</b>`}
     <span class="grow"></span>
     <span class="small muted" style="display:flex;align-items:center;gap:8px">by ${data.agency.logo ? `<img src="${esc(data.agency.logo)}" alt="${esc(data.agency.name)}" style="height:18px;max-width:90px;object-fit:contain">` : esc(data.agency.name)}</span>
     ${preview ? '' : `<button class="icon-btn" data-act="logout" title="Sign out">${ic('out')}</button>`}
